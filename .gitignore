@@ -1,0 +1,12 @@
+# Local tooling / agent config — not part of the published site
+.bkit/
+.mswai/
+.claude/
+AGENTS.md
+CLAUDE.md
+
+# OS / editor cruft
+Thumbs.db
+.DS_Store
+*.tmp
+*.log
