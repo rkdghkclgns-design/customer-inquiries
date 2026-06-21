@@ -50,10 +50,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 
 
     const params = new URLSearchParams(window.location.search);
-    const uuid = params.get("uuid");
-
-    document.getElementById("uuid").value = uuid || "";
-
+    const uuid = params.get("uuid") || "";
   try {
     const manifestEl = document.querySelector('script[type="__bundler/manifest"]');
     const templateEl = document.querySelector('script[type="__bundler/template"]');
@@ -66,7 +63,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     const manifest = JSON.parse(manifestEl.textContent);
     let template = JSON.parse(templateEl.textContent);
 
-      template.replaceAll("{uuid}", uuid);
+    template = template.replaceAll("{uuid}", uuid);
 
     const uuids = Object.keys(manifest);
     setStatus('Unpacking ' + uuids.length + ' assets...');
